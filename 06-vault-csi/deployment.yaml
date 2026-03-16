@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app
+  namespace: secrets-leaker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-app
+  template:
+    metadata:
+      labels:
+        app: demo-app
+    spec:
+      serviceAccountName: default
+      imagePullSecrets:
+        - name: dockerhub-creds
+      containers:
+        - name: app
+          image: <your-registry>/k8s-secrets-demo:latest
+          env:
+            - name: APP_ENV
+              value: "production"
+          volumeMounts:
+            - name: vault-secrets
+              mountPath: /mnt/secrets
+              readOnly: true
+      volumes:
+        - name: vault-secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: vault-demo

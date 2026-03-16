@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo-volume
+  namespace: secrets-leaker
+spec:
+  containers:
+    - name: app
+      image: demo-app:latest
+      imagePullPolicy: Never
+      volumeMounts:
+        - name: config-vol
+          mountPath: /mnt/secrets
+  volumes:
+    - name: config-vol
+      configMap:
+        name: file-config

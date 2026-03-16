@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: file-config
+  namespace: secrets-leaker
+data:
+  mySecret: |
+    APP_ENV=production
+    DB_PASSWORD=from-configmap-volume

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo-configmap
+  namespace: secrets-leaker
+spec:
+  containers:
+    - name: app
+      image: demo-app:latest
+      imagePullPolicy: Never
+      envFrom:
+        - configMapRef:
+            name: app-config

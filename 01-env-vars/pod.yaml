@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo-env
+  namespace: secrets-leaker
+spec:
+  containers:
+    - name: app
+      image: demo-app:latest
+      imagePullPolicy: Never
+      env:
+        - name: APP_ENV
+          value: "production"
+        - name: DB_PASSWORD
+          value: "s3cr3t"
